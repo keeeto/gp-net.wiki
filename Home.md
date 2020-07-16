@@ -4,7 +4,9 @@
 
 `gp-net` uses [MEGNet](https://github.com/materialsvirtuallab/megnet), a graph network for training optical properties of materials. `gp-net` has only been tested on data from the [Materials Project](https://www.materialsproject.org/) database, so there is no guarantee data from other material science databases might work with `gp-net`. 
 
-`gp-net` replaces the 16 and 1 dense layers of the graph network with the GP. The activations of the 32 dense layer are extracted and either scaled to a range of 0 and 1, or reduced dimensionally using [tSNE](https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html). These transformed activations are used as latent index points by the GP for prediction and uncertainty quantification. The optimised hyperparameters of the GP kernel are obtained, by minimising the negative log likelihood function with the Adam optimiser. `gp-net` uses mean of the GP as the predicted property, and the standard deviation on the predictions as the uncertainties. 
+`gp-net` replaces the 16 and 1 dense layers of the graph network with the GP. The activations of the 32 dense layer are extracted and either scaled to a range of 0 and 1, or reduced dimensionally using [tSNE](https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html). Setting **ndims** argument to 0 enables scaling and transforming the extracted activations to between 0 and 1. To use the tSNE algorithm for transforming the activations, **ndims** must be set to 2 or 3. 
+
+These transformed activations are used as latent index points by the GP for prediction and uncertainty quantification. By default, The GP kernel has dimensions equal to the transformed activations. The optimised hyperparameters of the GP kernel are obtained, by minimising the negative log likelihood function with the Adam optimiser. `gp-net` uses mean of the GP as the predicted property, and the standard deviation on the predictions as the uncertainties. 
 
 In the active learning process, the variance on the predictions are used as the uncertainties as recommended by [kdnuggets](https://www.kdnuggets.com/2018/10/introduction-active-learning.html).
 
