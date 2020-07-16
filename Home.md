@@ -10,11 +10,6 @@ These transformed activations are used as latent index points by the GP for pred
 
 In the active learning process, the variance on the predictions are used as the uncertainties as recommended by [kdnuggets](https://www.kdnuggets.com/2018/10/introduction-active-learning.html).
 
-### Features of gp-net
-- [Train-test split](https://github.com/keeeto/gp-net/wiki/Train-test-split)
-- [k-fold cross validation](https://github.com/keeeto/gp-net/wiki/k-fold-cross-validation)
-- [Active learning](https://github.com/keeeto/gp-net/wiki/Active-learning)
-
 ### Downloading data 
 
 A twenty-digit alphanumeric key and the optical property of interest are required. Data for multiple optical properties can be downloaded by passing these properties separated by white spaces. By default, `gp-net` downloads the data, and runs the requested feature on-the-fly. An example syntax to download band gap, formation energy per atom, and energy distance above hull datasets is shown below: 
