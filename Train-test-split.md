@@ -1,0 +1,1 @@
+python gp-net.py -noactive -data band_gap_data.pkl formation_energy_per_atom_data.pkl -frac 0.3 1 -include -epochs 2 -prev -ndims 2 -rate 0.02 -amp 5 -length 5 -maxiters 3
