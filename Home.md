@@ -21,6 +21,9 @@ A twenty-digit alphanumeric key and the optical property of interest are require
 Only pickle file formats are readable by `gp-net`. The filename(s) must be of the form **property_data.pkl**. Multiple pickle files can be passed by separating each filename with white spaces. An example syntax to pass band gap, formation energy per atom, and energy distance above hull datasets is shown below:
 > `-data band_gap_data.pkl formation_energy_per_atom_data.pkl e_above_hull_data.pkl` 
 
+### GP training: hyperparameter optimisation 
+To obtain the best hyperparameters of the kernel, **maxiters** must be greater than 0. For prediction and uncertainty quantification, `gp-net` selects the best hyperparameters that produce the least mean absolute error (MAE) on the data set to be predicted. An exponential bijector is applied to the hyperparameters to avoid obtaining negative values during training. If the best hyperparameters are known from a previous GP training run, they **maxiters** must be set to 0, and no bijector is applied. 
+
 ### Limitations
 - Prediction by the GP does not consider the uncertainties in the observations. This is primarily because `gp-net` has only been tested on DFT-calculated properties without uncertainties. 
 - `gp-net` does not perform classification. There are plans to include classification in the next release. 
