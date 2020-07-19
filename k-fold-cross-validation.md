@@ -6,8 +6,8 @@ To use this feature for uncertainty quantification,
 - The nsplit argument must be changed to the number of folds the training set has to be split into. For a five-fold cross-validation, the syntax is 
   * `-nsplit 5`
 
-- The frac argument is used to define how the dataset is to be split for processing. frac takes two arguments: first is the fraction of the data for training, and second, the fraction of the data for validation. The fraction of the data to be used for testing is computed as 1 - fraction of data for training i.e 1 - first argument to frac. k-fold cross-validation requires a validation set to be drawn from the training set with the **nsplit** argument, so the second argument to frac must always remain 1. The syntax for requesting 20% of the data for training, and 80% for testing is 
-  * `-frac 0.2 1`
+- The frac argument is used to define how the dataset is to be split for processing. frac takes two arguments: first is the fraction of the data for training, and second, the fraction of the data for testing. In k-fold cross-validation, the validation set is drawn from the training set with the **nsplit** argument. The syntax for requesting 20% of the data for training, and 80% for testing is 
+  * `-frac 0.2 0.8`
 
 - For hyperparameter estimation, **maxiters** requires two arguments. The following combinations are permissible
   * Both arguments are > 0: The first is used for optimising the hyperparameters to minimise the mean absolute error (MAE) on the validation set in each fold. The hyperparameters that produced the least MAE are then used as priors for the second hyperparameter optimisation, to minimise the MAE on the test set of a train-test split. An example syntax is `-maxiters 10 10`
