@@ -1,10 +1,10 @@
 `gp-net` performs active learning by either random or entropy sampling. By default, an entropy sampling is used. There are two forms of active learning in `gp-net`:
 
 ### No repeat active learning
-In this type of experiment, the training of materials in [MEGNET](https://github.com/materialsvirtuallab/megnet), and transformation of the extracted activations are performed once. For the best hyperparameters, the GP is also trained once by minimising the MAE on the validation set. These best hyperparameters are used for predicting and quantifying the uncertainties on the test set, after each active learning cycle. For best results, [MEGNET](https://github.com/materialsvirtuallab/megnet) and the GP training should be longer. This setup is several orders of magnitude faster since the computationally expensive parts are performed once. 
+In this type of experiment, the training of materials in [MEGNet](https://github.com/materialsvirtuallab/megnet), and transformation of the extracted activations are performed once. For the best hyperparameters, the GP is also trained once by minimising the MAE on the validation set. These best hyperparameters are used for predicting and quantifying the uncertainties on the test set, after each active learning cycle. For best results, [MEGNet](https://github.com/materialsvirtuallab/megnet) and the GP training should be longer. This setup is several orders of magnitude faster since the computationally expensive parts are performed once. 
 
 ### Repeat active learning
-Similar to the no repeat active learning except that, [MEGNET](https://github.com/materialsvirtuallab/megnet), activation transformation, and GP training are performed at each cycle of the experiment. This setup is slower since each computationally expensive is performed at each active learning cycle. It did not produce significantly better results than the no repeat case, at least for our test cases. 
+Similar to the no repeat active learning except that, [MEGNet](https://github.com/materialsvirtuallab/megnet), activation transformation, and GP training are performed at each cycle of the experiment. This setup is slower since each computationally expensive is performed at each active learning cycle. It did not produce significantly better results than the no repeat case, at least for our test cases. 
 
 The main arguments for running an active learning experiment in `gp-net` are:
 - **samp:** Selects the type of sampling for the experiment.
