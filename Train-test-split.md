@@ -11,7 +11,7 @@ To use this feature for uncertainty quantification,
 
 - To GP train for the best hyperparameters of the kernel, **maxiters** must be greater than 0. For prediction and uncertainty quantification, `gp-net` selects the best hyperparameters that produce the least mean absolute error (MAE) on the test set during training. If the best hyperparameters are known from a previous GP training run, then **maxiters** must be set to 0. 
 
-The following commands can be run from the `gp-net` directory without issues, since data is available as a part of the package. 
+The following commands can be run to access the train-test split feature for uncertainty quantification
 * Quantify the uncertainties on 70% of the band gap data, including zero band gaps by MEGNet training for 200 epochs, and GP training with 5000 iterations. Scale the activations from the MEGNet model, and do not use an existing MEGNet model during training. Use 2.0 for both amplitude and length scale. 
    * `python gp-net.py -noactive -data dataset.pkl -frac 0.3 0.7 -include -epochs 200 -amp 2.0 -length 2.0 -maxiters 5000`
 
