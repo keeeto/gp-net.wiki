@@ -32,9 +32,12 @@ OR exclude the zero values with
 
 >  `python -checkdata -data band_gap_data.pkl`
 
-### Checking layers in a MEGNet model 
+### Checking layers in a [MEGNet](https://github.com/materialsvirtuallab/megnet) model 
 The layers of a .hdf5 pre-trained [MEGNet](https://github.com/materialsvirtuallab/megnet) model can be inspected before proceeding with any analysis. The layer from which the activations to be extracted from can be passed to any feature of `gp-net` for analysis. The syntax for passing, example readout_0 layer is `-layer readout_0`. By default, the activations are extracted from the readout_0 layer ie the 32 dense layer. An example syntax for inspecting the layers of a fitted formation energy model is 
 > `python gp-net.py -ltype fitted_formation_energy_per_atom_model.hdf5`
+
+### Using a pre-existing best [MEGNet](https://github.com/materialsvirtuallab/megnet) model 
+During training of the materials, `gp-net` allows for an already existing best model to be used by passing the argument `-prev`. By default, an existing best model is not used. 
 
 ### GP training: hyperparameter optimisation 
 To obtain the best hyperparameters of the kernel, **maxiters** must be greater than 0. For prediction and uncertainty quantification, `gp-net` selects the best hyperparameters that produce the least mean absolute error (MAE) on the data set to be predicted. An exponential bijector is applied to the hyperparameters to avoid obtaining negative values during training. If the best hyperparameters are known from a previous GP training run, they **maxiters** must be set to 0, and no bijector is applied. 
