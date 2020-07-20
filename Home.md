@@ -33,7 +33,7 @@ OR exclude the zero values with
 >  `python -checkdata -data band_gap_data.pkl`
 
 ### Checking layers in a MEGNet model 
-The layers of a .hdf5 pre-trained [MEGNet](https://github.com/materialsvirtuallab/megnet) model can be inspected before proceeding with any analysis. The layer from which the activations to be extracted from can be passed to any feature of `gp-net` for analysis. By default, the activations are extracted from the readout_0 layer ie the 32 dense layer. To inspect the layers, the syntax is 
+The layers of a .hdf5 pre-trained [MEGNet](https://github.com/materialsvirtuallab/megnet) model can be inspected before proceeding with any analysis. The layer from which the activations to be extracted from can be passed to any feature of `gp-net` for analysis. The syntax for passing, example readout_0 layer is `-layer readout_0`. By default, the activations are extracted from the readout_0 layer ie the 32 dense layer. An example syntax for inspecting the layers of a fitted formation energy model is 
 > `python gp-net.py -ltype fitted_formation_energy_per_atom_model.hdf5`
 
 ### GP training: hyperparameter optimisation 
