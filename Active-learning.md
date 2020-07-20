@@ -22,14 +22,15 @@ The main arguments for running an active learning experiment in `gp-net` are:
 
   * In a repeat experiment, **frac** takes two arguments: first is the fraction of the data for training, and second, the fraction of the training set for validation. The test set is computed as `1 - (fraction of data for training)`. To request 20% of the data for training, and 30% of the same data for validation, the syntax is `-frac 0.2 0.3`
 
-  
 The following commands can be run from the gp-net directory without issues, since data is available as a part of the package.
  - Perform a norepeat entropy-based active learning experiment with 4000 data samples, and 40% of these samples for validation. MEGNet train with 200 epochs, optimise the hyperparameters at learning rate 0.02 for 5000 iterations with amplitude and length scale set to 1.5 for both. Use an existing best [MEGNet](https://github.com/materialsvirtuallab/megnet) model  model during the training in [MEGNet](https://github.com/materialsvirtuallab/megnet) model . Move a sample for 3000 cycles/iterations. 
 **NB:** Default values for other parameters will be used. 
-   * `python gp-net -data examples/datafile/band_gap_data.pkl -q 4000 -frac 0.4 -epochs 200 -prev -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`  OR 
-   * `python gp-net -data examples/datafile/band_gap_data.pkl --quan 4000 -frac 0.4 -epochs 200 -prev -samp entropy -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`
+   * `python gp-net -data dataset.pkl -q 4000 -frac 0.4 -epochs 200 -prev -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`  OR 
+   * `python gp-net -data dataset.pkl --quan 4000 -frac 0.4 -epochs 200 -prev -samp entropy -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`
 
  - Perform a repeat random-based active learning experiment with 4000 data samples, and 40% of these samples for validation. MEGNet train with 200 epochs, optimise the hyperparameters at learning rate 0.02 for 5000 iterations with amplitude and length scale set to 1.5 for both. Include zero optical property values in the analysis. Move a sample for 3000 cycles/iterations. 
 **NB:** Default values for other parameters will be used. 
-   * `python gp-net -data examples/datafile/band_gap_data.pkl -q 4000 -include -frac 0.4 -epochs 200 -samp random -repeat -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`  OR 
-   * `python gp-net -data examples/datafile/band_gap_data.pkl --quan 4000 -include -frac 0.4 -epochs 200 -samp random -repeat -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`
+   * `python gp-net -data dataset.pkl -q 4000 -include -frac 0.4 -epochs 200 -samp random -repeat -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`  OR 
+   * `python gp-net -data dataset.pkl --quan 4000 -include -frac 0.4 -epochs 200 -samp random -repeat -cycle 1 3000 -maxiters 5000 -rate 0.02 -amp 1.5 -length 1.5`
+
+Datasets available from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3952542.svg)](https://doi.org/10.5281/zenodo.3952542)
