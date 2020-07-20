@@ -14,8 +14,8 @@ The main arguments for running an active learning experiment in `gp-net` are:
 - **cycle:** Accepts two arguments; first, is the number of samples to move from the test set into the training set, and second, the number of times to move those number of samples into the test set. To move three samples across five times, the syntax is 
   * `cycle 3 5`
 
-- **stop:** It is a measure of the remaining test set size after performing the experiment. The product of the arguments in **cycle** should always be less than **stop** in order for the experiment to run. If a test set size of 10% of the dataset is needed for the experiment to run, the syntax is 
-  * `stop 0.1`
+- **stop:** It is a measure of the remaining test set size after performing the experiment. The product of the arguments in **cycle** should always be less than **stop** in order for the experiment to run. The default value is 10%. If a test set size of 20% of the dataset is needed for the experiment to run, the syntax is 
+  * `stop 0.2`
 
 - **frac:** The frac argument is used to define how the dataset is to be split for the active learning experiment. 
   * In the default no repeat experiment, **frac** takes one argument, which is the fraction of training set for validation. The size of the training set is defined by the **quan** or **q** argument, and the remainder is then the test set. **quan** is not a fraction, but the number of samples required for training. To request 3000 samples for training, and 40% of the same data for validation, the syntax is `-q 3000 -frac 0.4` or `--quan 3000 -frac 0.4`. If the dataset has 10 000 samples, the test set will be 7000 in size before the active learning experiment.
